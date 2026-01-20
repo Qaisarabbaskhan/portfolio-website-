@@ -1,0 +1,360 @@
+/* =========================
+   REQUIRED THEME + BOOTSTRAP FRIENDLY CSS
+   client/src/index.css
+   ========================= */
+
+/* ✅ Smooth scroll (single-page anchors) */
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --bg: #0b1220;
+  --card: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #e8eefc;
+  --muted: rgba(232, 238, 252, 0.72);
+  --accent: #5eead4;
+}
+
+/* Base */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, Arial;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Links */
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+
+/* Headings visibility (Bootstrap can make them dark in some cases) */
+h1, h2, h3, h4, h5, h6 {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* Text helpers */
+.text-muted,
+.muted,
+.sec-text,
+.page-subtitle {
+  color: rgba(232, 238, 252, 0.85) !important;
+}
+
+/* =========================
+   NAVBAR
+   ========================= */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11, 18, 32, 0.82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+
+.nav-links {
+  display: flex;
+  gap: 18px;
+}
+
+.nav-links a { opacity: 0.85; }
+.nav-links a:hover { opacity: 1; }
+
+/* (Optional) if you still use NavLink somewhere */
+.nav-links a.active {
+  opacity: 1;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 4px;
+}
+
+/* =========================
+   SECTIONS / TYPO
+   ========================= */
+.section {
+  padding: 54px 0;
+  border-top: 1px solid var(--border);
+}
+
+.sec-title {
+  font-size: 28px;
+  margin: 0 0 10px;
+}
+
+.sec-text {
+  margin: 0 0 18px;
+}
+
+/* =========================
+   HERO (your current layout)
+   ========================= */
+.hero {
+  padding: 64px 0;
+}
+
+.hero-title {
+  margin: 14px 0 10px;
+  font-size: 44px;
+  line-height: 1.1;
+}
+
+.hero-title span { color: var(--accent); }
+
+.hero-text {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 58ch;
+}
+
+.hero-social {
+  display: flex;
+  gap: 14px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+
+/* hero 2-column grid */
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+  align-items: center;
+}
+
+/* right hero card */
+.hero-card {
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 18px;
+  border-radius: 18px;
+}
+
+/* stats in card */
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.stat-num {
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: rgba(232, 238, 252, 0.75);
+}
+
+/* =========================
+   GRID HELPERS (used across sections)
+   ========================= */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* =========================
+   BOOTSTRAP CARD THEME
+   ========================= */
+.card {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 18px !important;
+  color: var(--text) !important;
+}
+
+.card h3 {
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+/* tags */
+.tag-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tag {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: rgba(232, 238, 252, 0.85);
+  font-size: 13px;
+}
+
+/* =========================
+   BUTTONS (keep your existing)
+   ========================= */
+.btn-accent {
+  background: rgba(94, 234, 212, 0.16) !important;
+  border: 1px solid rgba(94, 234, 212, 0.45) !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+}
+
+.btn-accent:hover {
+  background: rgba(94, 234, 212, 0.24) !important;
+  border-color: rgba(94, 234, 212, 0.65) !important;
+}
+
+.btn-outline-accent {
+  background: transparent !important;
+  border: 1px solid var(--border) !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+}
+
+.btn-outline-accent:hover {
+  border-color: rgba(94, 234, 212, 0.55) !important;
+  color: var(--accent) !important;
+}
+
+/* =========================
+   FORMS (Bootstrap inputs + visible placeholder)
+   ========================= */
+.form-control,
+.form-select,
+textarea.form-control {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  border-radius: 12px !important;
+}
+
+.form-control::placeholder,
+textarea.form-control::placeholder {
+  color: rgba(232, 238, 252, 0.65) !important;
+}
+
+.form-control:focus,
+textarea.form-control:focus {
+  border-color: rgba(94, 234, 212, 0.65) !important;
+  box-shadow: 0 0 0 0.2rem rgba(94, 234, 212, 0.15) !important;
+}
+
+.form-label {
+  color: rgba(232, 238, 252, 0.85) !important;
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 18px 0;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  color: rgba(232, 238, 252, 0.75);
+}
+
+/* =========================
+   POPUP MESSAGE
+   ========================= */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.popup-box {
+  background: #0b1220;
+  border: 1px solid var(--border);
+  padding: 20px 26px;
+  border-radius: 16px;
+  font-size: 16px;
+  color: var(--accent);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 900px) {
+  .hero-title { font-size: 34px; }
+
+  .hero-inner,
+  .two-col { grid-template-columns: 1fr; }
+
+  .cards { grid-template-columns: 1fr; }
+
+  .footer-inner {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+/* =========================
+   NAVBAR CTA BUTTON
+   ========================= */
+.nav-btn {
+  background: var(--accent);
+  color: #0b1220 !important;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  border: 2px solid var(--accent);
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Hover */
+.nav-btn:hover {
+  background: transparent;
+  color: var(--accent) !important;
+  border-color: var(--accent);
+}
+
+/* Click / Active */
+.nav-btn:active {
+  transform: scale(0.96);
+}
